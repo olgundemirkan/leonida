@@ -1245,6 +1245,19 @@ Two attempts to buy room, both worse for the picture:
 So on 8 GB the missing-texture count is structural: the title asks for 8.6-10.3 GB of texture data with a 7.1 GB
 card, and no exposed switch changes that. `LEVELS_ON_DEMAND` (on by default) already does the cheap part.
 
+A third attempt does move it, and it is now a setting rather than an environment-only switch:
+
+|`LEONIDA_TEXTURE_STAGE_MB`|Textures with no host copy|"No room" lines|Usual frame|
+|---|---|---|---|
+|192 (default)|15,563 (8,646 MB)|70|312 ms|
+|**512**|**12,145 (8,500 MB)**|190|**288 ms**|
+|1,024|15,064 (10,381 MB)|194|1,007 ms|
+
+Staging more textures a frame drains the title's backlog before the card fills, so 3,400 fewer textures stay
+without a host copy and the frame is about 24 ms shorter; 1,024 overshoots and thrashes. Opt-in profile
+`nvidia-8gb-texture-stage` (NVIDIA, 7,000-8,600 MB) sets 512 until another 8 GB card is measured. In the room
+frame used for these counts the picture was a lit prison yard through a window at 212.8 ms and 5,096 draws.
+
 ## Cards measured: RTX 4070 Ti SUPER 16 GB, RTX 4060 Ti 8 GB (2026-11-27)
 
 Two testers' reports, as they gave them. Nothing here quotes game data.
